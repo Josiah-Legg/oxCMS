@@ -1,0 +1,36 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}oxCMS{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'theme/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="{% url 'content:home' %}">oxCMS</a>
+      <nav class="site-nav">
+        <a href="{% url 'content:home' %}">Home</a>
+        <a href="{% url 'content:post_list' %}">Posts</a>
+        {% for p in nav_pages %}
+          <a href="{{ p.get_absolute_url }}">{{ p.title }}</a>
+        {% endfor %}
+        {% if user.is_authenticated %}
+          <a href="/admin/">Admin</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; {% now "Y" %} — powered by oxCMS</small>
+    </div>
+  </footer>
+</body>
+</html>

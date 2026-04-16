@@ -1,0 +1,25 @@
+{% extends "theme/base.html" %}
+{% load content_extras %}
+
+{% block title %}Home — oxCMS{% endblock %}
+
+{% block content %}
+<h1>Latest posts</h1>
+{% if posts %}
+  <ul class="post-list">
+    {% for post in posts %}
+      <li class="post-item">
+        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        {% if post.published_at %}
+          <p class="muted"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time></p>
+        {% endif %}
+        {% if post.excerpt %}
+          <p>{{ post.excerpt }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No posts yet. Log in to the <a href="/admin/">admin</a> and publish one.</p>
+{% endif %}
+{% endblock %}

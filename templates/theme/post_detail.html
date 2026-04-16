@@ -1,0 +1,18 @@
+{% extends "theme/base.html" %}
+{% load content_extras %}
+
+{% block title %}{{ post.title }} — oxCMS{% endblock %}
+
+{% block content %}
+<article class="post">
+  <h1>{{ post.title }}</h1>
+  <p class="muted">
+    {% if post.published_at %}<time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time>{% endif %}
+    {% if post.author %} · by {{ post.author.get_username }}{% endif %}
+  </p>
+  <div class="content">
+    {{ post.body|render_markdown }}
+  </div>
+</article>
+<p><a href="{% url 'content:post_list' %}">&larr; All posts</a></p>
+{% endblock %}

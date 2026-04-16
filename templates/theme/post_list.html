@@ -1,0 +1,30 @@
+{% extends "theme/base.html" %}
+
+{% block title %}Posts — oxCMS{% endblock %}
+
+{% block content %}
+<h1>All posts</h1>
+{% if posts %}
+  <ul class="post-list">
+    {% for post in posts %}
+      <li class="post-item">
+        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        {% if post.published_at %}
+          <p class="muted"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time></p>
+        {% endif %}
+        {% if post.excerpt %}<p>{{ post.excerpt }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if is_paginated %}
+    <nav class="pagination">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">&laquo; Prev</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}
+{% endblock %}
